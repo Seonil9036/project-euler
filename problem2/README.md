@@ -8,54 +8,58 @@
   이를 통해 피보나치 수열의 값이 4,000,000 을 넘지 않는 값에 대해, 짝수의 합을 모두 더한 값을 구하여라
 
 ---
-* 풀이개요
- * 일반적인 피보나치 수열은 1, 1, 2, 3 형태이지만 본 문제의 경우 시작 값을 1, 2 로 정의하고 있다고 생각하여 풀이에 if new_num == 1: 조건문을 추가
-   하였다.
- * overview 내용은 일반적인 피보나치 수열인 1, 1, 2, 3, 5 를 구현한것으로 확인된다.
+* 풀이 개요
+  * 일반적인 피보나치 수열은 1, 1, 2, 3 형태이지만 본 문제의 경우 시작 값을 1, 2 로 정의하고 있다고 생각하여 풀이에 if new_num == 1: 조건문을 추가
+    하였다.
+  * overview 내용은 일반적인 피보나치 수열인 1, 1, 2, 3, 5 를 구현한것으로 확인된다.
+  
+---
+* 대안 풀이 (Use ChatGPT)
+  * GPT 를 통해 더 간소화한 구현방법을 확인
+    
+  ```python
+  MAX_NUM = 4000000
 
-* Use ChatGPT
- * GPT 에서는 더 간소한 알고리즘을 제시
-```python
-MAX_NUM = 4000000
+  # 문제에서 말한 "처음 두 항": 1, 2
+  a = 1  # 이전 항
+  b = 2  # 현재 항
+  result = 0
 
-# 문제에서 말한 "처음 두 항": 1, 2
-a = 1  # 이전 항
-b = 2  # 현재 항
-result = 0
+  while b <= MAX_NUM:
+      if b % 2 == 0:
+          result += b
 
-while b <= MAX_NUM:
-    if b % 2 == 0:
-        result += b
+      # 다음 피보나치 항으로 진행
+      a, b = b, a + b
 
-    # 다음 피보나치 항으로 진행
-    a, b = b, a + b
+  print result
+  ```
 
-print result
+  ```c
+  #include <stdio.h>
 
-```c
-#include <stdio.h>
+  #define MAX_NUM 4000000
 
-#define MAX_NUM 4000000
+  int main(void)
+  {
+      int a = 1;      // 이전 항
+      int b = 2;      // 현재 항
+      int next;       // 다음 항
+      long long result = 0;  // 짝수 항의 합 (여유 있게 long long)
 
-int main(void)
-{
-    int a = 1;      // 이전 항
-    int b = 2;      // 현재 항
-    int next;       // 다음 항
-    long long result = 0;  // 짝수 항의 합 (여유 있게 long long)
+      while (b <= MAX_NUM) {
+          if (b % 2 == 0) {
+              result += b;
+          }
 
-    while (b <= MAX_NUM) {
-        if (b % 2 == 0) {
-            result += b;
-        }
+          // 다음 피보나치 항으로 진행: a, b = b, a + b
+          next = a + b;
+          a = b;
+          b = next;
+      }
 
-        // 다음 피보나치 항으로 진행: a, b = b, a + b
-        next = a + b;
-        a = b;
-        b = next;
-    }
-
-    printf("%lld\n", result);
-    return 0;
-}
-```
+      printf("%lld\n", result);
+  
+      return 0;
+  }
+  ```
